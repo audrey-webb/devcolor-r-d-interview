@@ -53,8 +53,8 @@ def cosine_similarity_tokens(a: list[str], b: list[str]) -> float:
     return dot / (norm_a * norm_b)
 
 
-def load_corpus(path: Path) -> list[dict[str, str]]:
-    """Parse FAQ file: one corpus entry per numbered question."""
+def load_faq_entries(path: Path) -> list[dict[str, str]]:
+    """Parse FAQ file: one FAQ entry per numbered question."""
     text = path.read_text(encoding="utf-8").strip()
     chunks = re.split(r"\n(?=\d+\.\s+\*\*)", text)
     entries: list[dict[str, str]] = []
@@ -182,7 +182,7 @@ def print_retrieved(contexts: list[dict[str, str]]) -> None:
 
 
 def chat_loop(faq_path: Path) -> None:
-    entries = load_corpus(faq_path)
+    entries = load_faq_entries(faq_path)
     retriever = Retriever(entries)
 
     print("/dev/color RAG chatbot")
