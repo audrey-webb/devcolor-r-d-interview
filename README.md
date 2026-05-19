@@ -1,6 +1,6 @@
 # /dev/color FAQ RAG Chatbot
 
-A minimal command-line **Retrieval-Augmented Generation (RAG)** system. Each numbered question in `devcolorfaq.txt` is one corpus entry. For each user query, the bot retrieves the most relevant FAQ entries, then uses a local **Ollama** model to answer from that context only.
+A minimal command-line **Retrieval-Augmented Generation (RAG)** system. Each numbered question in `devcolorfaq.txt` is one entry. For each user query, the bot retrieves the most relevant FAQ entries, then uses a local **Ollama** model to answer from that context only.
 
 ## Requirements
 
